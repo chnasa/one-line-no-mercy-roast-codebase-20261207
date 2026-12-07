@@ -20,10 +20,20 @@ import os
 ENTRY = "My app has four auth systems, three of which log you in, one of which logs you out, and none of which agree on user ID, so the database keeps four of you and hopes one is real."
 
 
-def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+def validate_entry() -> None:
+    if "\n" in ENTRY or len(ENTRY) > 180:
+        raise ValueError("entry must be a single line of at most 180 chars")
+
+
+def write_entry(path: str) -> None:
+    validate_entry()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(ENTRY)
+
+
+def main() -> None:
+    write_entry("/output/entry.txt")
 
 
 if __name__ == "__main__":
